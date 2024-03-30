@@ -38,6 +38,8 @@ const Index = ({ data }) => {
   const { edges: fragments = [] } = data.fragments || {};
   const { edges: news } = data.news || {};
   const { siteMetadata: site } = data.site;
+  console.log("edges ",news)
+
   return (
     <Layout>
       <Helmet title={site.titleAlt} />
@@ -51,7 +53,7 @@ const Index = ({ data }) => {
         {news.map(({ node }) => (
           <NewsList
             key={node.id}
-            cover={node.frontmatter.cover ? node.frontmatter.cover.childImageSharp.fluid : null}
+            cover={node.frontmatter.cover ? node.frontmatter.cover.childImageSharp.fluid : node.frontmatter.path}
             path={node.frontmatter.path}
             title={node.frontmatter.title}
             date={node.frontmatter.date}
