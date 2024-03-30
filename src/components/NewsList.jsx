@@ -86,12 +86,14 @@ const Title = styled.h1`
   margin: 0;
 `;
 
-const NewsList = ({ path, cover, title, date, excerpt, tags }) => (
-  <Container>
+const NewsList = ({ path, cover, title, date, excerpt, tags }) => {
+ console.log("cover=>",cover)
+ return ( 
+ <Container>
     <Wrapper>
       { cover ? 
         <Image>
-          <Img fluid={cover} />
+          <Img fluid={cover}/>
         </Image>
       : null }
       <Information>
@@ -104,8 +106,8 @@ const NewsList = ({ path, cover, title, date, excerpt, tags }) => (
       </Information>
     </Wrapper>
   </Container>
-);
-
+  );
+}
 export default NewsList;
 
 NewsList.propTypes = {

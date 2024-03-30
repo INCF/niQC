@@ -9,6 +9,8 @@ const News = ({ data }) => {
   const { siteMetadata: { pathPrefix } } = data.site;
   const realPrefix = pathPrefix === '/' ? '' : pathPrefix;
   const { edges } = data.allMarkdownRemark;
+  console.log("news edges ",edges)
+
   return (
     <Layout>
       <Helmet title={'News'} />
